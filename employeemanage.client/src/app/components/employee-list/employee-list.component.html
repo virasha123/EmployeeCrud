@@ -1,0 +1,38 @@
+<div class="container">
+  <h2>Employees</h2>
+
+  <button (click)="add()">Add Employee</button>
+
+  <div *ngIf="loading">Loading...</div>
+  <div *ngIf="error" class="error">{{error}}</div>
+
+  <table *ngIf="!loading && employees?.length > 0" border="1" cellpadding="8">
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Position</th>
+        <th>Department</th>
+        <th>Salary</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let emp of employees">
+        <td>{{emp.id}}</td>
+        <td>{{emp.name}}</td>
+        <td>{{emp.position}}</td>
+        <td>{{emp.department}}</td>
+        <td>{{emp.salary | number:'1.2-2'}}</td>
+        <td>
+          <button (click)="edit(emp)">Edit</button>
+          <button (click)="remove(emp)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && (!employees || employees.length === 0)">
+    No employees found.
+  </div>
+</div>

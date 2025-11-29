@@ -1,0 +1,32 @@
+<div class="container">
+  <h2>{{ editMode ? 'Edit Employee' : 'Add Employee' }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <div>
+      <label>Name</label><br />
+      <input formControlName="name" />
+      <div *ngIf="form.get('name')?.invalid && form.get('name')?.touched" class="error">Name required</div>
+    </div>
+
+    <div>
+      <label>Position</label><br />
+      <input formControlName="position" />
+    </div>
+
+    <div>
+      <label>Department</label><br />
+      <input formControlName="department" />
+    </div>
+
+    <div>
+      <label>Salary</label><br />
+      <input type="number" formControlName="salary" />
+      <div *ngIf="form.get('salary')?.invalid && form.get('salary')?.touched" class="error">Enter valid salary</div>
+    </div>
+
+    <div style="margin-top: 1rem;">
+      <button type="submit">{{ editMode ? 'Update' : 'Create' }}</button>
+      <button type="button" (click)="cancel()">Cancel</button>
+    </div>
+  </form>
+</div>

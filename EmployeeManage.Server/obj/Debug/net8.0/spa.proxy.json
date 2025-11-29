@@ -1,0 +1,10 @@
+{
+"SpaProxyServer": {
+"ServerUrl": "https://localhost:60855",
+"RedirectUrl": "",
+"LaunchCommand": "npm start",
+"WorkingDirectory": "C:\\Users\\Thiruni Jayasinghe\\source\\repos\\EmployeeManage\\EmployeeManage.Server\\..\\employeemanage.client",
+"MaxTimeoutInSeconds": "120",
+"KeepRunning": "false"
+}
+}
